@@ -134,6 +134,79 @@
     });
   }
 
+  /* ---------- Música (mixtapes) ---------- */
+  function linkSeguro(u) { return typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u) ? u : null; }
+  function montarMusica(dados) {
+    var raiz = $('listaMixtape'); raiz.textContent = '';
+    var fitas = ((dados && dados.mixtapes) || []).filter(function (f) { return f && Array.isArray(f.faixas) && f.faixas.length; });
+    $('musicaVazia').hidden = fitas.length > 0;
+    fitas.sort(function (a, b) { return String(b.mes || '').localeCompare(String(a.mes || '')); });
+    fitas.forEach(function (f) {
+      var c = el('article', 'caixa fita');
+      var cass = el('div', 'cassete'); cass.setAttribute('aria-hidden', 'true');
+      cass.appendChild(el('span', 'cassete-rotulo', 'Odd Golden · Mixtape'));
+      var jan = el('span', 'cassete-janela'); jan.appendChild(el('i')); jan.appendChild(el('i')); cass.appendChild(jan);
+      c.appendChild(cass);
+      c.appendChild(el('h3', 'fita-titulo', f.titulo || 'Mixtape'));
+      var d = lerData(String(f.mes || '') + (/^\d{4}-\d{2}$/.test(String(f.mes || '')) ? '-01' : ''));
+      if (d) c.appendChild(el('p', 'leve', MESES[d.m - 1] + ' de ' + d.a));
+      var ol = el('ol', 'faixas');
+      f.faixas.forEach(function (t) {
+        var li = el('li');
+        var url = linkSeguro(t.link), nome = t.titulo || 'Faixa sem nome';
+        var tit;
+        if (url) { tit = el('a', 'faixa-titulo', nome); tit.href = url; tit.target = '_blank'; tit.rel = 'noopener noreferrer'; }
+        else tit = el('strong', 'faixa-titulo', nome);
+        li.appendChild(tit);
+        var linha = [t.artista, t.escolhida_por ? 'escolha de ' + t.escolhida_por : ''].filter(Boolean).join(' · ');
+        if (linha) li.appendChild(el('span', 'leve', linha));
+        ol.appendChild(li);
+      });
+      c.appendChild(ol); raiz.appendChild(c);
+    });
+  }
+
+  /* ---------- Vídeos (só links; nada é incorporado) ---------- */
+  function montarVideos(dados) {
+    var raiz = $('listaVideos'); raiz.textContent = '';
+    var lista = ordenar(((dados && dados.videos) || []).filter(function (v) { return v && linkSeguro(v.link); }));
+    if (!lista.length) {
+      var b = el('div', 'caixa entrada-diario');
+      b.appendChild(el('h3', null, 'Em breve'));
+      b.appendChild(el('p', null, 'Os primeiros vídeos entram aqui assim que todo mundo que aparece autorizar.'));
+      raiz.appendChild(b); return;
+    }
+    lista.forEach(function (v) {
+      var url = linkSeguro(v.link), host = '';
+      try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (e) {}
+      var c = el('article', 'caixa video');
+      var capa = el('div', 'video-capa'); capa.setAttribute('aria-hidden', 'true'); capa.appendChild(el('i')); c.appendChild(capa);
+      c.appendChild(el('time', null, curta(lerData(v.data))));
+      c.appendChild(el('h3', null, v.titulo || 'Vídeo'));
+      if (v.descricao) c.appendChild(el('p', null, v.descricao));
+      var a = el('a', 'botao cheio', 'Assistir' + (host ? ' em ' + host : ''));
+      a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      c.appendChild(a); raiz.appendChild(c);
+    });
+  }
+
+  /* ---------- Zine / Dicionário Odd ---------- */
+  function montarZine(dados) {
+    var raiz = $('listaZine'); raiz.textContent = '';
+    ((dados && dados.verbetes) || []).forEach(function (v) {
+      if (!v || !v.palavra) return;
+      var a = el('article', 'verbete');
+      a.appendChild(el('h3', null, v.palavra));
+      if (v.classe) a.appendChild(el('p', 'classe', v.classe));
+      a.appendChild(el('p', null, v.significado || ''));
+      raiz.appendChild(a);
+    });
+    if (!raiz.children.length) raiz.appendChild(el('p', 'leve', 'O zine ainda está sendo montado.'));
+  }
+
+  carregar('conteudo/musica.json').then(montarMusica).catch(function () { $('listaMixtape').textContent = ''; });
+  carregar('conteudo/videos.json').then(montarVideos).catch(function () { falha($('listaVideos')); });
+  carregar('conteudo/zine.json').then(montarZine).catch(function () { falha($('listaZine')); });
   carregar('conteudo/diario.json').then(montarDiario).catch(function () { falha($('listaDiario')); });
   carregar('conteudo/galeria.json').then(montarGaleria).catch(function () { falha($('listaGaleria')); });
   carregar('conteudo/novidades.json').then(montarNovidades).catch(function () { falha($('listaNovidades')); });

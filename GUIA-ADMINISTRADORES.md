@@ -113,3 +113,13 @@ Os recados chegam em **grupooddgolden@gmail.com**. Eles vêm pelo serviço gratu
 
 As perguntas e os resultados ficam em `js/quiz.js`, nas listas PERGUNTAS e TIPOS. Pode mudar os textos entre aspas. O quiz não guarda nada de quem joga.
 
+## Mixtapes, Vídeos e Zine
+
+Os três funcionam como o Diário: o texto fica em um arquivo da pasta `conteudo/` e o site monta as seções sozinho. Dá pra editar pelo Pages CMS (menus "Mixtapes", "Vídeos" e "Zine") ou direto no arquivo.
+
+- **Mixtapes** (`conteudo/musica.json`): cada mixtape tem nome, mês (como `2026-12`) e uma lista de faixas com nome, artista, quem escolheu e, se quiserem, um link `https://`. Enquanto não houver nenhuma, o site mostra a fita em branco.
+- **Vídeos** (`conteudo/videos.json`): cada vídeo tem título, data, link `https://` e descrição. O vídeo **não** fica dentro do site: ele abre no YouTube ou onde estiver publicado. Só publique com a autorização de todo mundo que aparece, e dos responsáveis se for menor de 18.
+- **Zine / Dicionário Odd** (`conteudo/zine.json`): uma lista de verbetes com palavra, tipo (verbo, gíria...) e significado. Não escreva nada que exponha alguém, como nome de escola ou dado pessoal.
+
+Links que não começam com `https://` são ignorados pelo site, por segurança.
+

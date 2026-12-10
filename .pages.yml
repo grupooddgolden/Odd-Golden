@@ -84,3 +84,88 @@ content:
           - name: texto
             label: Texto
             type: text
+
+  - name: musica
+    label: Mixtapes (Música)
+    type: file
+    path: conteudo/musica.json
+    fields:
+      - name: mixtapes
+        label: Mixtapes
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Nome da mixtape
+            type: string
+            required: true
+          - name: mes
+            label: Mês (ex.: 2026-12)
+            type: string
+            required: true
+          - name: faixas
+            label: Faixas
+            type: object
+            list: true
+            fields:
+              - name: titulo
+                label: Nome da música
+                type: string
+                required: true
+              - name: artista
+                label: Artista
+                type: string
+              - name: escolhida_por
+                label: Escolhida por
+                type: string
+              - name: link
+                label: Link para ouvir (começa com https://)
+                type: string
+
+  - name: videos
+    label: Vídeos
+    type: file
+    path: conteudo/videos.json
+    fields:
+      - name: videos
+        label: Vídeos
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: data
+            label: Data
+            type: date
+            required: true
+          - name: link
+            label: Link do vídeo (começa com https://)
+            type: string
+            required: true
+          - name: descricao
+            label: Descrição
+            type: text
+
+  - name: zine
+    label: Zine (Dicionário Odd)
+    type: file
+    path: conteudo/zine.json
+    fields:
+      - name: verbetes
+        label: Verbetes
+        type: object
+        list: true
+        fields:
+          - name: palavra
+            label: Palavra ou expressão
+            type: string
+            required: true
+          - name: classe
+            label: Tipo (verbo, gíria, expressão...)
+            type: string
+          - name: significado
+            label: Significado
+            type: text
+            required: true

@@ -6,7 +6,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SECOES = ['inicio', 'grupo', 'diario', 'galeria', 'musica', 'artes', 'novidades', 'quiz', 'recados'];
+  var SECOES = ['inicio', 'grupo', 'diario', 'galeria', 'musica', 'artes', 'novidades', 'quiz', 'recados', 'videos', 'zine'];
 
   /* ---------- 1) Estrelinhas de fundo: [esquerda %, topo %, tamanho px, duração s, atraso s] ---------- */
   var brilhos = [[6, 10, 16, 9, 0], [14, 62, 10, 7, 2], [24, 28, 12, 11, 4], [33, 84, 18, 8, 1], [44, 14, 10, 10, 3],

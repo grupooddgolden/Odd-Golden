@@ -42,7 +42,11 @@
     entrar: function () { nota(329.6, 0, 0.2, 'triangle', 0.07); nota(493.9, 0.1, 0.24, 'triangle', 0.07); nota(659.3, 0.2, 0.5, 'sine', 0.06, 880); },
     clique: function () { nota(620, 0, 0.07, 'triangle', 0.035, 520); },
     menu: function () { nota(440, 0, 0.09, 'sine', 0.04, 560); },
-    ligar: function () { nota(523, 0, 0.1, 'sine', 0.05); nota(784, 0.08, 0.16, 'sine', 0.05); }
+    ligar: function () { nota(523, 0, 0.1, 'sine', 0.05); nota(784, 0.08, 0.16, 'sine', 0.05); },
+    pulo: function () { nota(420, 0, 0.1, 'square', 0.022, 720); },
+    ponto: function () { nota(880, 0, 0.07, 'triangle', 0.05); nota(1175, 0.07, 0.16, 'triangle', 0.05); },
+    bateu: function () { nota(260, 0, 0.32, 'sawtooth', 0.04, 70); },
+    segredo: function () { [392, 494, 587, 784, 988].forEach(function (f, i) { nota(f, i * 0.09, 0.2, 'triangle', 0.05); }); }
   };
   function tocar(nome) {
     if (!ligado || !contexto()) return;

@@ -1,0 +1,24 @@
+{
+  "verbetes": [
+    {
+      "palavra": "Odd",
+      "classe": "adjetivo",
+      "significado": "Diferente, esquisito, fora do padrão. Na Odd Golden, isso é elogio."
+    },
+    {
+      "palavra": "Stay odd",
+      "classe": "expressão",
+      "significado": "O nosso lema: continue sendo você mesmo, do seu jeito."
+    },
+    {
+      "palavra": "Resenhar",
+      "classe": "verbo",
+      "significado": "Passar um tempo juntos conversando, rindo e inventando coisa à toa."
+    },
+    {
+      "palavra": "Odd Golden",
+      "classe": "substantivo",
+      "significado": "Coletivo de seis amigos de São Paulo que curte criar, ouvir, fotografar e inventar."
+    }
+  ]
+}

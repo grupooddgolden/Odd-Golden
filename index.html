@@ -56,6 +56,21 @@
   <form method="dialog"><button class="botao cheio" type="submit">Fechar</button></form>
 </dialog>
 
+<!-- Jogo secreto: abre com 5 toques seguidos na estrela (js/flappy.js) -->
+<div class="flappy" id="flappy" role="dialog" aria-modal="true" aria-label="Odd Flappy, jogo secreto" hidden>
+  <canvas id="flappyTela" tabindex="0" aria-label="Odd Flappy. Toque, clique ou aperte a barra de espaço para a estrela pular. Esc para sair."></canvas>
+  <button class="botao vazado flappy-sair" id="flappySair" type="button" data-som="nenhum">Sair</button>
+  <p class="so-leitor" id="flappyAviso" role="status" aria-live="polite"></p>
+  <div class="flappy-fim" id="flappyFim" hidden>
+    <h2>Fim de jogo</h2>
+    <p id="flappyResumo"></p>
+    <div class="acoes">
+      <button class="botao cheio" id="flappyOutra" type="button">Jogar de novo</button>
+      <button class="botao vazado" id="flappySairFim" type="button" data-som="nenhum">Voltar ao site</button>
+    </div>
+  </div>
+</div>
+
 <div class="cortina" id="cortina" aria-hidden="true"></div>
 
 <!-- =================== PARTE 2: SITE PRINCIPAL =================== -->
@@ -83,7 +98,9 @@
         <li><a href="#diario">Diário</a></li>
         <li><a href="#galeria">Galeria</a></li>
         <li><a href="#musica">Música</a></li>
+        <li><a href="#videos">Vídeos</a></li>
         <li><a href="#artes">Artes</a></li>
+        <li><a href="#zine">Zine</a></li>
         <li><a href="#novidades">Novidades</a></li>
         <li><a href="#quiz">Quiz</a></li>
         <li><a href="#recados">Recados</a></li>
@@ -153,8 +170,11 @@
     <section class="secao" id="musica">
       <div class="miolo">
         <h2 class="titulo-secao">Música</h2>
+        <p class="bloco-intro">Toda mixtape tem seis escolhas, uma de cada um de nós. As fitas prontas aparecem aqui.</p>
+        <div id="listaMixtape" class="mixtapes"></div>
         <div class="musica-grade">
-          <div class="caixa">
+          <div class="caixa" id="musicaVazia">
+            <div class="cassete" aria-hidden="true"><span class="cassete-rotulo">Mixtape 01 · Odd Golden</span><span class="cassete-janela"><i></i><i></i></span></div>
             <h3 class="rotulo">Playlist do grupo</h3>
             <ul class="lista-escolhas">
               <li>Davi <em>3 músicas</em></li>
@@ -167,6 +187,15 @@
             <p class="leve" style="margin-top:.8rem">Cada um escolhe três músicas e a lista completa aparece aqui.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ---------- VÍDEOS (vem de conteudo/videos.json; só links, nada é incorporado) ---------- -->
+    <section class="secao" id="videos">
+      <div class="miolo">
+        <h2 class="titulo-secao">Vídeos</h2>
+        <p class="bloco-intro">Clipes e vídeos caseiros do coletivo. Cada vídeo abre no site onde está publicado.</p>
+        <div class="videos" id="listaVideos"><p class="leve">Carregando os vídeos…</p></div>
       </div>
     </section>
 
@@ -187,6 +216,15 @@
           <div class="desenho">Espaço pro desenho do caderno</div>
           <div class="desenho">Espaço pra próxima arte</div>
         </div>
+      </div>
+    </section>
+
+    <!-- ---------- ZINE / DICIONÁRIO ODD (vem de conteudo/zine.json) ---------- -->
+    <section class="secao" id="zine">
+      <div class="miolo">
+        <h2 class="titulo-secao">Zine</h2>
+        <p class="bloco-intro">Dicionário Odd: o jeito que a gente fala, folheado como uma revistinha xerocada.</p>
+        <div class="zine" id="listaZine"><p class="leve">Carregando o zine…</p></div>
       </div>
     </section>
 
@@ -253,5 +291,6 @@
 <script src="js/conteudo.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/recados.js"></script>
+<script src="js/flappy.js"></script>
 </body>
 </html>
