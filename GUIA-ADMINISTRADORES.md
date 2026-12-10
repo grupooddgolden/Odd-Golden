@@ -98,17 +98,6 @@ Abra `privacidade.html` e o e-mail de contato (grupooddgolden@gmail.com) já est
 - Dê acesso de edição ao repositório só para quem realmente administra o site.
 - Se alguém pedir a remoção de uma foto ou informação, remova primeiro e converse depois.
 
-## Caixinha de recados (e-mail do grupo)
-
-Os recados chegam em **grupooddgolden@gmail.com**. Eles vêm pelo serviço gratuito FormSubmit e não aparecem no site.
-
-**Ativação (só na primeira vez):** depois que o site estiver no ar, envie um recado de teste pelo próprio site. O FormSubmit manda um e-mail pedindo para você confirmar o endereço (olhe também a caixa de spam). Abra e clique no botão de ativar. A partir daí os recados chegam normalmente. Se você não ativar, nenhum recado chega.
-
-**Cuidados ao ler:**
-- Nunca publique um recado sem a autorização de quem escreveu, e tire qualquer nome, escola ou dado pessoal antes.
-- Recado com ameaça, assédio ou conteúdo que preocupe: não responda, guarde e converse com um adulto responsável.
-- Se o e-mail do grupo ficar cheio de spam, avise que eu troco o serviço.
-
 ## Quiz
 
 As perguntas e os resultados ficam em `js/quiz.js`, nas listas PERGUNTAS e TIPOS. Pode mudar os textos entre aspas. O quiz não guarda nada de quem joga.
