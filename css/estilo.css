@@ -256,3 +256,27 @@ body.pagina .pular, .pular { z-index: 100; }
 .entrada.saindo { overflow: hidden; }
 .entrada-miolo { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 480px) { .som { padding: .4rem .7rem; font-size: .74rem; min-height: 40px; } }
+
+/* ==========================================================================
+   QUIZ E RECADOS
+   ========================================================================== */
+.bloco-intro { max-width: 40rem; margin: 0 0 1.2rem; }
+.quiz, .recados { display: grid; gap: 1rem; max-width: 42rem; }
+.quiz-progresso { font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--lilas); margin: 0; }
+.quiz fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: .7rem; min-width: 0; }
+.quiz legend { font-weight: 800; font-size: 1.2rem; line-height: 1.25; margin-bottom: .6rem; text-wrap: balance; padding: 0; }
+.quiz-opcao { display: block; width: 100%; text-align: left; font: inherit; color: var(--creme); background: var(--roxo-escuro); border: 2px solid var(--linha); padding: .8rem 1rem; min-height: 48px; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.quiz-opcao:hover { border-color: var(--dourado); background: rgba(240, 184, 42, .1); }
+.quiz-resultado { display: grid; gap: .8rem; }
+.quiz-resultado h3 { color: var(--dourado); font-weight: 800; font-stretch: 118%; text-transform: uppercase; font-size: clamp(1.5rem, 6vw, 2.2rem); line-height: 1.05; margin: 0; }
+.quiz-resultado p { margin: 0; }
+.quiz-resultado .acoes { display: flex; flex-wrap: wrap; gap: .6rem; }
+.rotulo-campo { display: block; font-weight: 800; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dourado); margin-bottom: .4rem; }
+.recados textarea { font: inherit; color: var(--creme); background: var(--roxo-escuro); border: 2px solid var(--linha); padding: .7rem; resize: vertical; min-height: 6rem; width: 100%; }
+.recados textarea:focus-visible { border-color: var(--dourado); }
+.isca { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.recados-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .6rem; }
+.recados-feedback { margin: .5rem 0 0; min-height: 1.5em; font-size: .92rem; }
+.recados-feedback.erro { color: var(--dourado); font-weight: 700; }
+.recados p.leve { margin: 0; }
+.botao:disabled { opacity: .55; cursor: not-allowed; }

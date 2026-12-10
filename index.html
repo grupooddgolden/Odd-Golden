@@ -85,6 +85,8 @@
         <li><a href="#musica">Música</a></li>
         <li><a href="#artes">Artes</a></li>
         <li><a href="#novidades">Novidades</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#recados">Recados</a></li>
       </ul>
     </div>
   </nav>
@@ -195,6 +197,41 @@
         <ol class="novidades" id="listaNovidades"><li><span class="leve">Carregando as novidades…</span></li></ol>
       </div>
     </section>
+
+    <!-- ---------- QUIZ (roda só no navegador, não guarda nada; perguntas em js/quiz.js) ---------- -->
+    <section class="secao" id="quiz">
+      <div class="miolo">
+        <h2 class="titulo-secao">Quiz</h2>
+        <p class="bloco-intro">Qual tipo de Odd você é? São 6 perguntas rápidas e nada do que você responde é guardado ou enviado.</p>
+        <div class="caixa quiz" id="quizCaixa">
+          <div id="quizPergunta">
+            <button class="botao cheio" id="quizComecar" type="button">Começar</button>
+          </div>
+          <div class="quiz-resultado" id="quizResultado" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- RECADOS (a mensagem vai só pro e-mail do grupo, não aparece no site) ---------- -->
+    <section class="secao" id="recados">
+      <div class="miolo">
+        <h2 class="titulo-secao">Recados</h2>
+        <p class="bloco-intro">Quer mandar um recado, uma ideia ou um elogio pro grupo? Escreva abaixo. A mensagem chega só pra gente e não aparece no site. Você não precisa dizer quem é.</p>
+        <div class="caixa recados">
+          <form id="recadosForm" autocomplete="off">
+            <label for="recadosTexto" class="rotulo-campo">Seu recado</label>
+            <textarea id="recadosTexto" rows="4" maxlength="500" required></textarea>
+            <input class="isca" type="text" id="recadosIsca" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="recados-barra">
+              <span class="leve" id="recadosContador" aria-hidden="true">0/500</span>
+              <button class="botao cheio" id="recadosEnviar" type="submit">Enviar recado</button>
+            </div>
+            <p class="recados-feedback" id="recadosMsg" role="status" aria-live="polite"></p>
+          </form>
+          <p class="leve">Não coloque seu telefone, endereço, escola ou dados de outras pessoas. Como o envio funciona: <a href="privacidade.html#recados">Privacidade e Avisos</a>. Se preferir, escreva direto pra <a href="mailto:grupooddgolden@gmail.com">grupooddgolden@gmail.com</a>.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="rodape">
@@ -214,5 +251,7 @@
 <script src="js/som.js"></script>
 <script src="js/site.js"></script>
 <script src="js/conteudo.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/recados.js"></script>
 </body>
 </html>

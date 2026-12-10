@@ -50,7 +50,9 @@ O passo a passo para publicar fotos, inclusive pelo celular, está em **GUIA-ADM
 - Sons opcionais: botão fixo no canto da tela, começa **desligado**, nunca toca sozinho.
 - Respeita a preferência de movimento reduzido do aparelho.
 - Navegação por teclado, textos alternativos nas imagens e links para pular direto ao conteúdo.
-- Nenhum cookie, formulário ou ferramenta de análise.
+- Quiz "Qual tipo de Odd você é?" (roda só no navegador, não guarda nada).
+- Caixinha de recados: a mensagem vai por e-mail para o grupo (serviço FormSubmit) e **não** aparece no site. Veja o GUIA-ADMINISTRADORES.md.
+- Nenhum cookie nem ferramenta de análise.
 
 ## Informações que ainda precisam ser preenchidas pelos responsáveis
 
