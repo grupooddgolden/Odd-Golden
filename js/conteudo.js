@@ -43,27 +43,89 @@
     raiz.appendChild(el('p', 'leve', 'Não deu pra carregar agora. Tente de novo em alguns minutos.'));
   }
 
-  /* ---------- Diário ---------- */
-  function montarDiario(dados) {
+  /* ---------- Diário (posts com etiquetas, arquivo por mês e filtro) ---------- */
+  var diarioTodos = [], filtro = null;
+  function etiquetasDe(it) {
+    return (Array.isArray(it.etiquetas) ? it.etiquetas : []).filter(function (t) { return typeof t === 'string' && t.trim(); })
+      .map(function (t) { return t.trim().toLowerCase().replace(/^#/, '').slice(0, 24); });
+  }
+  function mesDe(it) { var d = lerData(it.data); return d ? d.a + '-' + (d.m < 10 ? '0' : '') + d.m : ''; }
+  function irParaDiario() { var s = $('diario'); if (s && s.scrollIntoView) s.scrollIntoView({ block: 'start' }); }
+  function aplicarFiltro(f) { filtro = f; desenharDiario(); irParaDiario(); }
+  function botaoFiltro(cls, txt, f) {
+    var b = el('button', cls, txt); b.type = 'button'; b.setAttribute('data-som', 'clique');
+    b.addEventListener('click', function () { aplicarFiltro(f); }); return b;
+  }
+  function desenharLateral() {
+    var arq = $('arquivoLista'), et = $('etiquetasLista'); if (!arq || !et) return;
+    var meses = {}, tags = {};
+    diarioTodos.forEach(function (it) {
+      var m = mesDe(it); if (m) meses[m] = (meses[m] || 0) + 1;
+      etiquetasDe(it).forEach(function (t) { tags[t] = (tags[t] || 0) + 1; });
+    });
+    arq.textContent = '';
+    var ks = Object.keys(meses).sort().reverse();
+    if (!ks.length) arq.appendChild(el('li', 'leve', 'Nenhum post ainda'));
+    ks.forEach(function (k) {
+      var p = k.split('-'), li = el('li');
+      li.appendChild(botaoFiltro('link-botao', MESES[+p[1] - 1] + ' de ' + p[0] + ' (' + meses[k] + ')', { tipo: 'mes', v: k, rotulo: MESES[+p[1] - 1] + ' de ' + p[0] }));
+      arq.appendChild(li);
+    });
+    et.textContent = '';
+    var nomes = Object.keys(tags).sort();
+    $('wEtiquetas').hidden = !nomes.length;
+    nomes.forEach(function (t) { et.appendChild(botaoFiltro('etiqueta', '#' + t, { tipo: 'tag', v: t, rotulo: '#' + t })); });
+  }
+  function desenharDiario() {
     var raiz = $('listaDiario'); raiz.textContent = '';
-    var lista = ordenar((dados && dados.entradas) || []);
+    var barra = $('diarioFiltro');
+    if (!barra) { barra = el('p', 'diario-filtro'); barra.id = 'diarioFiltro'; raiz.parentNode.insertBefore(barra, raiz); }
+    barra.textContent = ''; barra.hidden = !filtro;
+    if (filtro) {
+      barra.appendChild(document.createTextNode('Mostrando: ' + filtro.rotulo + ' '));
+      var ver = el('button', 'link-botao', 'ver todos os posts'); ver.type = 'button';
+      ver.addEventListener('click', function () { filtro = null; desenharDiario(); });
+      barra.appendChild(ver);
+    }
+    var lista = diarioTodos.filter(function (it) {
+      if (!filtro) return true;
+      return filtro.tipo === 'tag' ? etiquetasDe(it).indexOf(filtro.v) > -1 : mesDe(it) === filtro.v;
+    });
     var temExemplo = false;
-    if (!lista.length) {
+    if (!diarioTodos.length) {
       var breve = el('div', 'caixa entrada-diario');
       breve.appendChild(el('h3', null, 'Em breve'));
       breve.appendChild(el('p', null, 'O diário do coletivo ainda está sendo escrito. Volte aqui daqui a pouco.'));
       raiz.appendChild(breve);
     }
     lista.forEach(function (it) {
-      var a = el('article', 'caixa entrada-diario');
-      a.appendChild(el('time', null, curta(lerData(it.data))));
+      var a = el('article', 'caixa entrada-diario post');
       a.appendChild(el('h3', null, it.titulo || 'Sem título'));
-      if (it.autor) a.appendChild(el('p', 'autor', 'por ' + it.autor));
-      a.appendChild(el('p', null, it.texto || ''));
+      var meta = el('p', 'post-meta');
+      meta.appendChild(document.createTextNode((it.autor ? 'Postado por ' + it.autor + ' em ' : 'Postado em ') + curta(lerData(it.data))));
+      a.appendChild(meta);
+      var tx = String(it.texto || '');
+      if (tx.length > 420) {
+        var corte = tx.lastIndexOf(' ', 420); if (corte < 200) corte = 420;
+        a.appendChild(el('p', null, tx.slice(0, corte) + '…'));
+        var det = el('details', 'ler-mais'); det.appendChild(el('summary', null, 'Ler mais'));
+        det.appendChild(el('p', null, tx.slice(corte).trim())); a.appendChild(det);
+      } else a.appendChild(el('p', null, tx));
+      var ts = etiquetasDe(it);
+      if (ts.length) {
+        var linha = el('p', 'post-etiquetas'); linha.appendChild(document.createTextNode('Etiquetas: '));
+        ts.forEach(function (t) { linha.appendChild(botaoFiltro('etiqueta', '#' + t, { tipo: 'tag', v: t, rotulo: '#' + t })); });
+        a.appendChild(linha);
+      }
       if (it.exemplo) temExemplo = true;
       raiz.appendChild(a);
     });
+    if (diarioTodos.length && !lista.length) raiz.appendChild(el('p', 'leve', 'Nenhum post com esse filtro.'));
     $('notaDiario').hidden = !temExemplo;
+  }
+  function montarDiario(dados) {
+    diarioTodos = ordenar((dados && dados.entradas) || []); filtro = null;
+    desenharDiario(); desenharLateral();
   }
 
   /* ---------- Galeria ---------- */

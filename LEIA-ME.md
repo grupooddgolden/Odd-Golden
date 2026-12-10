@@ -52,6 +52,7 @@ O passo a passo para publicar fotos, inclusive pelo celular, está em **GUIA-ADM
 - Navegação por teclado, textos alternativos nas imagens e links para pular direto ao conteúdo.
 - Música com mixtapes, Vídeos (só links) e Zine com o Dicionário Odd, todos lidos de arquivos em `conteudo/`.
 - Um jogo secreto. Quem descobrir como abrir vai saber.
+- Visual de blog 2010: barra lateral (status, humor, ouvindo agora, contador, arquivo, etiquetas, blogs amigos, selos) e posts com etiquetas.
 - Quiz "Qual tipo de Odd você é?" (roda só no navegador, não guarda nada).
 - Nenhum cookie nem ferramenta de análise.
 

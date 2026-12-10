@@ -112,3 +112,9 @@ Os três funcionam como o Diário: o texto fica em um arquivo da pasta `conteudo
 
 Links que não começam com `https://` são ignorados pelo site, por segurança.
 
+## Visual de blog 2010 (barra lateral, etiquetas e arquivo)
+
+- **Barra lateral:** Status, Humor do dia, Ouvindo agora e Blogs amigos ficam em `conteudo/lateral.json` (ou no menu "Barra lateral" do Pages CMS). Se "ouvindo" ou "amigos" ficarem vazios, a caixinha some. O contador de dias e o arquivo por mês se atualizam sozinhos.
+- **Etiquetas:** em cada história do Diário (`conteudo/diario.json`), adicione `"etiquetas": ["resenha", "rolê"]`. Quem clicar numa etiqueta ou num mês do arquivo vê só aqueles posts.
+- **Se não gostar e quiser voltar ao visual anterior:** no `index.html`, apague a linha `<link rel="stylesheet" href="css/blog2010.css">`. O visual retrô some e o site volta como era, mas a barra lateral continua. Para tirar a barra também, peça pra eu desfazer, ou use o arquivo `odd-golden-ANTES-do-blog-2010.zip` que ficou guardado.
+

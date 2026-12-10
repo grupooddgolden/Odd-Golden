@@ -59,6 +59,10 @@ content:
             label: Texto
             type: text
             required: true
+          - name: etiquetas
+            label: Etiquetas (ex.: resenha, rolê)
+            type: string
+            list: true
           - name: exemplo
             label: É texto de exemplo? (deixe desmarcado nas histórias reais)
             type: boolean
@@ -168,4 +172,32 @@ content:
           - name: significado
             label: Significado
             type: text
+            required: true
+
+  - name: lateral
+    label: Barra lateral
+    type: file
+    path: conteudo/lateral.json
+    fields:
+      - name: status
+        label: Status (frase curta)
+        type: string
+      - name: humor
+        label: Humor do dia
+        type: string
+      - name: ouvindo
+        label: Ouvindo agora (deixe vazio pra esconder)
+        type: string
+      - name: amigos
+        label: Blogs amigos
+        type: object
+        list: true
+        fields:
+          - name: nome
+            label: Nome
+            type: string
+            required: true
+          - name: link
+            label: Link (começa com https://)
+            type: string
             required: true

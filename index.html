@@ -10,6 +10,7 @@
 <link rel="icon" href="imagens/logo.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/blog2010.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="faisca" viewBox="0 0 24 24"><path d="M12 0C12 8 16 12 24 12C16 12 12 16 12 24C12 16 8 12 0 12C8 12 12 8 12 0Z"/></symbol></svg>
@@ -107,6 +108,7 @@
     </div>
   </nav>
 
+  <div class="miolo layout-blog">
   <main id="conteudo">
 
     <!-- ---------- INÍCIO (texto editável aqui no HTML) ---------- -->
@@ -251,6 +253,48 @@
 
   </main>
 
+  <!-- ---------- BARRA LATERAL estilo blog 2010 (textos em conteudo/lateral.json; veja js/lateral.js) ---------- -->
+  <aside class="lateral" aria-label="Barra lateral">
+    <section class="widget">
+      <h2>Status</h2>
+      <p class="status"><span class="bolinha" aria-hidden="true"></span><strong>Odd Golden</strong> está online</p>
+      <p class="status-frase" id="statusFrase">stay odd</p>
+    </section>
+    <section class="widget" id="wHumor">
+      <h2>Humor do dia</h2>
+      <p id="humorTexto">odd</p>
+    </section>
+    <section class="widget" id="wOuvindo" hidden>
+      <h2>Ouvindo agora</h2>
+      <p id="ouvindoTexto"></p>
+    </section>
+    <section class="widget">
+      <h2>Contador</h2>
+      <p id="diasTexto">Carregando…</p>
+    </section>
+    <section class="widget">
+      <h2>Arquivo do diário</h2>
+      <ul class="widget-lista" id="arquivoLista"><li class="leve">Nenhum post ainda</li></ul>
+    </section>
+    <section class="widget" id="wEtiquetas" hidden>
+      <h2>Etiquetas</h2>
+      <div class="etiquetas" id="etiquetasLista"></div>
+    </section>
+    <section class="widget" id="wAmigos" hidden>
+      <h2>Blogs amigos</h2>
+      <ul class="widget-lista" id="amigosLista"></ul>
+    </section>
+    <section class="widget">
+      <h2>Selos</h2>
+      <div class="selos" aria-hidden="true">
+        <span class="selo s1">Stay odd</span>
+        <span class="selo s2">Odd Golden</span>
+        <span class="selo s3">Feito por amigos</span>
+      </div>
+    </section>
+  </aside>
+  </div>
+
   <footer class="rodape">
     <div class="miolo rodape-grade">
       <p><strong>Odd Golden</strong> © 2026 · coletivo de amigos de São Paulo · Stay odd</p>
@@ -268,6 +312,7 @@
 <script src="js/som.js"></script>
 <script src="js/site.js"></script>
 <script src="js/conteudo.js"></script>
+<script src="js/lateral.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/flappy.js"></script>
 </body>
