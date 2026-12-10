@@ -1,0 +1,86 @@
+# Configuração do Pages CMS (https://pagescms.org)
+# Com este arquivo, os administradores editam Galeria, Diário e Novidades
+# por formulários, pelo navegador do celular, sem mexer em código.
+# Cada salvamento vira uma atualização do site no GitHub.
+
+media:
+  input: fotos        # pasta do repositório onde as fotos enviadas são guardadas
+  output: /fotos      # caminho gravado no arquivo de conteúdo (o site já aceita com ou sem a barra inicial)
+
+content:
+  - name: galeria
+    label: Galeria de fotos
+    type: file
+    path: conteudo/galeria.json
+    fields:
+      - name: fotos
+        label: Fotos
+        type: object
+        list: true
+        fields:
+          - name: arquivo
+            label: Foto
+            type: image
+            required: true
+          - name: data
+            label: Data da foto
+            type: date
+            required: true
+          - name: legenda
+            label: Legenda (opcional)
+            type: string
+          - name: alt
+            label: Descrição da imagem (para quem não enxerga a foto)
+            type: string
+            required: true
+
+  - name: diario
+    label: Diário
+    type: file
+    path: conteudo/diario.json
+    fields:
+      - name: entradas
+        label: Histórias
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: data
+            label: Data
+            type: date
+            required: true
+          - name: autor
+            label: Quem escreveu
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+            required: true
+          - name: exemplo
+            label: É texto de exemplo? (deixe desmarcado nas histórias reais)
+            type: boolean
+
+  - name: novidades
+    label: Novidades
+    type: file
+    path: conteudo/novidades.json
+    fields:
+      - name: novidades
+        label: Novidades
+        type: object
+        list: true
+        fields:
+          - name: data
+            label: Data
+            type: date
+            required: true
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: texto
+            label: Texto
+            type: text

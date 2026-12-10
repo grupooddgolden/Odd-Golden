@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odd Golden</title>
+<meta name="claude:search" content="Site de um coletivo de seis amigos de São Paulo chamado Odd Golden, com o slogan Stay Odd. Abre numa tela de entrada roxa com a estrela dourada em 3D que gira ao arrastar. Depois vira um portal estilo coletivo criativo dos anos 2000 com início, integrantes, diário, galeria de fotos, música, artes e novidades. Tem efeitos sonoros opcionais e páginas de privacidade e termos. Roxo, dourado, creme e preto, em português do Brasil.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Odd Golden: coletivo de amigos de São Paulo. Criatividade, música, fotografia, arte e cultura. Stay odd.">
+<link rel="icon" href="imagens/logo.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="faisca" viewBox="0 0 24 24"><path d="M12 0C12 8 16 12 24 12C16 12 12 16 12 24C12 16 8 12 0 12C8 12 12 8 12 0Z"/></symbol></svg>
+<a class="pular" href="#conteudo" id="pular">Pular para o conteúdo</a>
+<div class="brilhos" id="brilhos" aria-hidden="true"></div>
+
+<!-- Controle de som (fica visível o tempo todo; começa desligado) -->
+<button class="som" id="btnSom" type="button" aria-pressed="false" aria-label="Efeitos sonoros" data-som="nenhum">
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="ondas" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  <span id="somTexto">Som desligado</span>
+</button>
+
+<!-- =================== PARTE 1: TELA DE ENTRADA =================== -->
+<div class="entrada" id="entrada">
+  <div class="miolo entrada-miolo">
+    <div class="palco" id="palcoEntrada">
+      <img class="plano" src="imagens/logo.png" width="480" height="480" alt="Logo da Odd Golden: uma estrela dourada com olhos, uma órbita em volta e gotas escorrendo">
+      <canvas id="canvasEntrada" tabindex="0" role="img" aria-label="Logo da Odd Golden em 3D. Arraste para girar ou use as setas do teclado."></canvas>
+    </div>
+    <div class="textos">
+      <h1 class="titulo-entrada">Odd Golden</h1>
+      <p class="slogan">Stay odd</p>
+      <p class="frase">Um coletivo de amigos de São Paulo que curte criar, ouvir, fotografar e inventar.</p>
+      <div class="acoes">
+        <button class="botao cheio" type="button" id="btnEntrar" data-som="entrar">Conheça a Odd Golden</button>
+        <button class="botao vazado" type="button" id="btnSobre">Sobre o projeto</button>
+      </div>
+      <p class="dica" id="dica">Arraste a estrela para girar</p>
+    </div>
+  </div>
+</div>
+
+<dialog class="sobre" id="dlgSobre" aria-labelledby="sobreTitulo">
+  <h2 id="sobreTitulo">Sobre o projeto</h2>
+  <p>A Odd Golden é um coletivo de seis amigos da cidade de São Paulo: Davi, Ana, Pedro, Juliano, Júlia e Felipe.</p>
+  <p>A gente se interessa por criatividade, música, fotografia, arte e cultura. Este site guarda nossa história, nossas fotos e nossas artes. Stay odd.</p>
+  <form method="dialog"><button class="botao cheio" type="submit">Fechar</button></form>
+</dialog>
+
+<dialog class="sobre foto-grande" id="dlgFoto" aria-label="Foto ampliada">
+  <img id="fotoGrande" src="" alt="">
+  <p id="fotoLegenda"></p>
+  <p class="leve" id="fotoData"></p>
+  <form method="dialog"><button class="botao cheio" type="submit">Fechar</button></form>
+</dialog>
+
+<div class="cortina" id="cortina" aria-hidden="true"></div>
+
+<!-- =================== PARTE 2: SITE PRINCIPAL =================== -->
+<div class="principal" id="principal" hidden>
+  <div class="padrao" aria-hidden="true"></div>
+
+  <header class="topo">
+    <div class="miolo">
+      <div class="topo-logo">
+        <img class="plano" src="imagens/logo.png" width="150" height="150" alt="Logo da Odd Golden">
+        <canvas id="canvasTopo" tabindex="0" role="img" aria-label="Logo da Odd Golden girando devagar em 3D. Arraste para girar."></canvas>
+      </div>
+      <div class="topo-texto">
+        <p class="marca">Odd Golden</p>
+        <p class="sub">Stay odd · Coletivo de amigos · São Paulo, SP</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu" aria-label="Seções do site">
+    <div class="miolo">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#grupo">O grupo</a></li>
+        <li><a href="#diario">Diário</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#musica">Música</a></li>
+        <li><a href="#artes">Artes</a></li>
+        <li><a href="#novidades">Novidades</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="conteudo">
+
+    <!-- ---------- INÍCIO (texto editável aqui no HTML) ---------- -->
+    <section class="secao" id="inicio">
+      <div class="miolo">
+        <h2 class="titulo-secao">Início</h2>
+        <div class="inicio-grade">
+          <div class="inicio-texto">
+            <p class="destaque">Somos um grupo de amigos que gosta de resenhar um com o outro e <mark>curtir a vida</mark>.</p>
+            <p>A Odd Golden é um coletivo de amigos com interesse em criatividade, música, fotografia, arte e cultura. Hoje é o nosso cantinho na internet: um lugar pra guardar o que a gente vive, ouve, fotografa, desenha e inventa juntos.</p>
+            <p>O jeito é só nosso. Fica à vontade pra olhar tudo.</p>
+          </div>
+          <aside class="caixa ficha" aria-label="Ficha do coletivo">
+            <h3 class="rotulo">Ficha do coletivo</h3>
+            <dl>
+              <dt>Integrantes</dt><dd>6 amigos</dd>
+              <dt>Cidade</dt><dd>São Paulo, SP</dd>
+              <dt>Interesses</dt><dd>Criatividade, música, fotografia, arte e cultura</dd>
+              <dt>Slogan</dt><dd>Stay odd</dd>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- O GRUPO (nomes editáveis aqui no HTML) ---------- -->
+    <section class="secao" id="grupo">
+      <div class="miolo">
+        <h2 class="titulo-secao">O grupo</h2>
+        <ul class="integrantes">
+          <li class="caixa pessoa"><div class="inicial" aria-hidden="true">D</div><div><h3>Davi</h3></div></li>
+          <li class="caixa pessoa"><div class="inicial" aria-hidden="true">A</div><div><h3>Ana</h3></div></li>
+          <li class="caixa pessoa"><div class="inicial" aria-hidden="true">P</div><div><h3>Pedro</h3></div></li>
+          <li class="caixa pessoa"><div class="inicial" aria-hidden="true">J</div><div><h3>Juliano</h3></div></li>
+          <li class="caixa pessoa"><div class="inicial" aria-hidden="true">J</div><div><h3>Júlia</h3></div></li>
+          <li class="caixa pessoa"><div class="inicial" aria-hidden="true">F</div><div><h3>Felipe</h3></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- DIÁRIO (vem de conteudo/diario.json) ---------- -->
+    <section class="secao" id="diario">
+      <div class="miolo">
+        <h2 class="titulo-secao">Diário</h2>
+        <div class="diario" id="listaDiario" aria-live="polite"><p class="leve">Carregando o diário…</p></div>
+        <p class="leve" id="notaDiario" hidden style="margin-top:1rem">Histórias de exemplo. Os administradores trocam pelas de vocês.</p>
+        <noscript><p class="leve">Ative o JavaScript para ver o diário e a galeria.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ---------- GALERIA (vem de conteudo/galeria.json e da pasta fotos/) ---------- -->
+    <section class="secao" id="galeria">
+      <div class="miolo">
+        <h2 class="titulo-secao">Galeria</h2>
+        <div id="listaGaleria" aria-live="polite"><p class="leve">Carregando a galeria…</p></div>
+      </div>
+    </section>
+
+    <!-- ---------- MÚSICA ---------- -->
+    <section class="secao" id="musica">
+      <div class="miolo">
+        <h2 class="titulo-secao">Música</h2>
+        <div class="musica-grade">
+          <div class="caixa">
+            <h3 class="rotulo">Playlist do grupo</h3>
+            <ul class="lista-escolhas">
+              <li>Davi <em>3 músicas</em></li>
+              <li>Ana <em>3 músicas</em></li>
+              <li>Pedro <em>3 músicas</em></li>
+              <li>Juliano <em>3 músicas</em></li>
+              <li>Júlia <em>3 músicas</em></li>
+              <li>Felipe <em>3 músicas</em></li>
+            </ul>
+            <p class="leve" style="margin-top:.8rem">Cada um escolhe três músicas e a lista completa aparece aqui.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- ARTES ---------- -->
+    <section class="secao" id="artes">
+      <div class="miolo">
+        <h2 class="titulo-secao">Artes</h2>
+        <h3 class="rotulo">Adesivos da estrela</h3>
+        <div class="adesivos">
+          <div class="adesivo"><div class="corte"><i style="--cor:var(--dourado)" role="img" aria-label="Estrela dourada"></i></div>Dourado</div>
+          <div class="adesivo"><div class="corte" style="--borda:var(--dourado)"><i style="--cor:var(--creme)" role="img" aria-label="Estrela creme"></i></div>Creme</div>
+          <div class="adesivo"><div class="corte"><i style="--cor:var(--lilas)" role="img" aria-label="Estrela lilás"></i></div>Lilás</div>
+          <div class="adesivo"><div class="corte redondo"><i role="img" aria-label="Estrela roxa em adesivo redondo"></i></div>Redondo</div>
+        </div>
+        <h3 class="rotulo" style="margin-top:2rem">Desenhos</h3>
+        <div class="desenhos">
+          <div class="desenho">Espaço pro primeiro desenho</div>
+          <div class="desenho">Espaço pro desenho do caderno</div>
+          <div class="desenho">Espaço pra próxima arte</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- NOVIDADES (vem de conteudo/novidades.json) ---------- -->
+    <section class="secao" id="novidades">
+      <div class="miolo">
+        <h2 class="titulo-secao">Novidades</h2>
+        <ol class="novidades" id="listaNovidades"><li><span class="leve">Carregando as novidades…</span></li></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="miolo rodape-grade">
+      <p><strong>Odd Golden</strong> © 2026 · coletivo de amigos de São Paulo · Stay odd</p>
+      <ul class="rodape-links">
+        <li><a href="privacidade.html">Privacidade e Avisos</a></li>
+        <li>Contato: <a href="mailto:grupooddgolden@gmail.com">grupooddgolden@gmail.com</a></li>
+        <li><a href="termos.html">Termos de uso</a></li>
+        <li><a href="#entrada">Voltar à entrada</a></li>
+      </ul>
+    </div>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/som.js"></script>
+<script src="js/site.js"></script>
+<script src="js/conteudo.js"></script>
+</body>
+</html>
