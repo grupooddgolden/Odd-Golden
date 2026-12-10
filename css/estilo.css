@@ -250,3 +250,9 @@ body.pagina { min-height: 100vh; }
 body.pagina .pular, .pular { z-index: 100; }
 
 .doc a, .rodape-links a, .rodape-links li { overflow-wrap: anywhere; }
+
+/* Correção: o botão de som não cobre mais os botões da entrada em telas pequenas */
+.entrada { overflow: visible; overflow-x: clip; }
+.entrada.saindo { overflow: hidden; }
+.entrada-miolo { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 480px) { .som { padding: .4rem .7rem; font-size: .74rem; min-height: 40px; } }
