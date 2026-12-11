@@ -19,36 +19,49 @@
   });
   $('brilhos').innerHTML = htmlB;
 
-  /* ---------- 2) Estrela 3D (usa o desenho original da logo como textura) ---------- */
+  /* ---------- 2) Estrela 3D (a própria logo da Odd Golden, extrudada: volume real a partir do contorno em js/logo-forma.json) ---------- */
   var logoEntrada = null, logoTopo = null;
+  var PROFUNDIDADE = 0.3;                  // espessura da estrela (a logo ocupa 2 unidades de largura)
 
-  function criarTexturas(img) {
-    var T = THREE, S = 512;
-    var c = document.createElement('canvas'); c.width = c.height = S;
-    c.getContext('2d').drawImage(img, 0, 0, S, S);
-    var cor = new T.CanvasTexture(c);
-    cor.encoding = T.sRGBEncoding; cor.anisotropy = 4;
-
-    // Relevo "inflado": silhueta da logo borrada em dois níveis, vira mapa de altura
-    var sil = document.createElement('canvas'); sil.width = sil.height = S;
-    var sx = sil.getContext('2d');
-    sx.drawImage(img, 0, 0, S, S);
-    sx.globalCompositeOperation = 'source-in'; sx.fillStyle = '#fff'; sx.fillRect(0, 0, S, S);
-    var m = document.createElement('canvas'); m.width = m.height = S;
-    var mx = m.getContext('2d');
-    mx.fillStyle = '#000'; mx.fillRect(0, 0, S, S);
-    mx.imageSmoothingEnabled = true; mx.imageSmoothingQuality = 'high';
-    [[96, .45], [40, .35], [18, .3]].forEach(function (p) {
-      var pq = document.createElement('canvas'); pq.width = pq.height = p[0];
-      var pc = pq.getContext('2d'); pc.imageSmoothingEnabled = true; pc.imageSmoothingQuality = 'high';
-      pc.drawImage(sil, 0, 0, p[0], p[0]);
-      mx.globalAlpha = p[1]; mx.drawImage(pq, 0, 0, S, S);
-    });
-    mx.globalAlpha = 1;
-    return { cor: cor, relevo: new T.CanvasTexture(m) };
+  function suavizarLaterais(geo) {         // deixa as paredes curvas lisas (sem aspecto de facetas)
+    var pos = geo.attributes.position, nor = geo.attributes.normal, mapa = {}, i, k, m;
+    for (i = 0; i < pos.count; i++) {
+      if (Math.abs(nor.getZ(i)) > 0.5) continue;
+      k = pos.getX(i).toFixed(4) + ',' + pos.getY(i).toFixed(4);
+      m = mapa[k] || (mapa[k] = [0, 0]);
+      m[0] += nor.getX(i); m[1] += nor.getY(i);
+    }
+    for (i = 0; i < pos.count; i++) {
+      if (Math.abs(nor.getZ(i)) > 0.5) continue;
+      m = mapa[pos.getX(i).toFixed(4) + ',' + pos.getY(i).toFixed(4)];
+      k = Math.sqrt(m[0] * m[0] + m[1] * m[1]) || 1;
+      nor.setXYZ(i, m[0] / k, m[1] / k, 0);
+    }
+    nor.needsUpdate = true;
   }
 
-  function criarLogo(canvas, tex, opc) {
+  function criarEstrela(dados) {
+    var T = THREE, grupo = new T.Group();
+    function cor(hex, k) { return new T.Color(hex).convertSRGBToLinear().multiplyScalar(k); }   // cores certas com a saída sRGB
+    var frente = new T.MeshPhongMaterial({ color: cor(0xf0b82a, 0.76), specular: 0x100c04, shininess: 80 });                         // faces
+    var lado = new T.MeshPhongMaterial({ color: cor(0xc88410, 0.55), emissive: 0x000000, specular: 0x2a1a04, shininess: 30 });       // paredes
+    function pontos(plano) {
+      var p = [], i;
+      for (i = 0; i < plano.length; i += 2) p.push(new T.Vector2(plano[i], plano[i + 1]));
+      return p;
+    }
+    dados.formas.forEach(function (f) {
+      var forma = new T.Shape(pontos(f.o));
+      f.h.forEach(function (h) { forma.holes.push(new T.Path(pontos(h))); });
+      var geo = new T.ExtrudeGeometry(forma, { depth: PROFUNDIDADE, bevelEnabled: false, curveSegments: 1 });
+      geo.translate(0, 0, -PROFUNDIDADE / 2);
+      suavizarLaterais(geo);
+      grupo.add(new T.Mesh(geo, [frente, lado]));
+    });
+    return grupo;
+  }
+
+  function criarLogo(canvas, dados, opc) {
     var T = THREE;
     var renderer = new T.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
     renderer.outputEncoding = T.sRGBEncoding;
@@ -58,21 +71,7 @@
     var cam = new T.PerspectiveCamera(30, 1, 0.1, 30);
     cam.position.set(0, 0, 4.7);
     var grupo = new T.Group(); cena.add(grupo);
-    var geo = new T.PlaneGeometry(2, 2);
-
-    var FATIAS = 38, PROF = 0.42, i, m, k;
-    for (i = 0; i < FATIAS; i++) {          // miolo: várias camadas empilhadas dão espessura
-      k = 0.28 + 0.34 * (i / (FATIAS - 1));
-      m = new T.Mesh(geo, new T.MeshPhongMaterial({ map: tex.cor, alphaTest: 0.5, side: T.DoubleSide, color: new T.Color(k, k, k), specular: 0x000000, shininess: 5 }));
-      m.position.z = -PROF / 2 + PROF * (i / (FATIAS - 1));
-      grupo.add(m);
-    }
-    var frente = new T.Mesh(geo, new T.MeshPhongMaterial({ map: tex.cor, bumpMap: tex.relevo, bumpScale: 1.4, alphaTest: 0.5, color: 0xffffff, specular: 0x7a6a38, shininess: 45 }));
-    frente.position.z = PROF / 2 + 0.004;
-    grupo.add(frente);
-    var costas = new T.Mesh(geo, new T.MeshPhongMaterial({ map: tex.cor, alphaTest: 0.5, color: new T.Color(0.45, 0.45, 0.45), specular: 0x222222, shininess: 20 }));
-    costas.position.z = -PROF / 2 - 0.004; costas.rotation.y = Math.PI;
-    grupo.add(costas);
+    grupo.add(criarEstrela(dados));
 
     cena.add(new T.AmbientLight(0x9a80e0, 0.75));
     var luz = new T.DirectionalLight(0xfff1c8, 1.15); luz.position.set(2, 3, 5); cena.add(luz);
@@ -147,18 +146,15 @@
   }
 
   function iniciar3D() {
-    if (!window.THREE) return;
-    var img = new Image();
-    img.onload = function () {
+    if (!window.THREE || !window.fetch) return;
+    fetch('js/logo-forma.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (dados) {
       try {
-        var tex = criarTexturas(img);
-        logoEntrada = criarLogo($('canvasEntrada'), tex, { velocidade: 0.5, vertical: true, aoArrastar: function () { $('dica').classList.add('some'); } });
-        logoTopo = criarLogo($('canvasTopo'), tex, { velocidade: 0.35, vertical: false });
+        logoEntrada = criarLogo($('canvasEntrada'), dados, { velocidade: 0.5, vertical: true, aoArrastar: function () { $('dica').classList.add('some'); } });
+        logoTopo = criarLogo($('canvasTopo'), dados, { velocidade: 0.35, vertical: false });
         document.documentElement.classList.add('tem3d');
         ativarLogoCerto();
       } catch (e) { logoEntrada = logoTopo = null; document.documentElement.classList.remove('tem3d'); }
-    };
-    img.src = 'imagens/logo.png';
+    }).catch(function () { document.documentElement.classList.remove('tem3d'); });   // sem o contorno: continua a logo plana
   }
   function ativarLogoCerto() {
     if (!logoEntrada) return;
