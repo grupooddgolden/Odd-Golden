@@ -1,0 +1,54 @@
+/* Visual 2027: mesma paleta e logo, nova composição */
+body{background:radial-gradient(90% 60% at 50% 0,#4b2fa0 0,transparent 70%) fixed,#0d0620}
+.entrada{display:block;height:240svh;min-height:0}
+.entrada-miolo{position:sticky;top:0;height:100svh;display:grid;place-items:center;align-content:center;padding:0;max-width:none}
+.entrada .textos{position:absolute;inset:auto 0 24px;text-align:center}
+.entrada .textos>:not(.rolar):not(h1){display:none}
+.entrada h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.entrada .palco{width:min(94vw,76svh,680px);transition:none;will-change:transform}
+.palco canvas{touch-action:pan-y}
+body:has(#principal[hidden]) .som{display:none}
+.rolar{margin:0;font-size:.7rem;font-weight:800;letter-spacing:.35em;color:var(--lilas)}
+
+.topo .miolo{min-height:72svh;flex-direction:column;justify-content:center;gap:0;max-width:none;padding:2rem 1rem}
+.topo-logo{width:min(46vw,260px)}
+.topo-logo canvas,.topo-logo .plano{opacity:1}
+.topo .marca{font-size:clamp(3.4rem,15vw,12rem);font-weight:900;font-stretch:125%;line-height:.82;text-transform:uppercase;color:var(--dourado);text-shadow:0 0 60px rgba(240,184,42,.35)}
+.topo .sub{margin-top:1.2rem}
+.letreiro{overflow:hidden;background:var(--dourado);color:var(--tinta);transform:rotate(-2deg) scale(1.04);white-space:nowrap;font:900 clamp(1.4rem,4vw,2.6rem)/2 var(--fonte);font-stretch:125%}
+.letreiro span{display:inline-block;animation:correr 18s linear infinite}
+@keyframes correr{to{transform:translateX(-100%)}}
+
+.menu{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:20;width:fit-content;max-width:calc(100% - 20px);margin:28px auto 0;background:rgba(13,6,32,.82);backdrop-filter:blur(14px);border:1px solid var(--linha);border-radius:99px;padding:5px;overflow:hidden}
+.menu .miolo{padding:0}
+.menu ul{margin:0;border-radius:99px}
+.menu a{border:0;border-radius:99px;padding:.55rem .9rem}
+.menu a[aria-current="true"]{background:var(--dourado);color:var(--tinta)}
+
+.layout-blog{display:block;max-width:1160px}
+.layout-blog .secao>.miolo{padding:0;max-width:none}
+.secao{padding-block:clamp(4rem,10vw,8rem) 0;scroll-margin-top:3rem}
+.titulo-secao{font-size:clamp(2.6rem,11vw,7.5rem);line-height:.9;font-stretch:125%;font-weight:900;margin-bottom:2rem;color:var(--dourado)}
+.titulo-secao::before,.titulo-secao::after{display:none}
+.destaque{font-size:clamp(1.8rem,4.6vw,3.2rem);line-height:1.08}
+@media(min-width:900px){.inicio-grade{grid-template-columns:1.7fr 1fr;gap:3rem}}
+.caixa,.widget,.post{background:rgba(75,47,160,.22);border:1px solid rgba(183,156,255,.3);border-radius:24px;box-shadow:none;padding:1.5rem}
+.integrantes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){.integrantes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.integrantes .pessoa{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;aspect-ratio:4/5;transition:transform .3s,background .3s}
+.pessoa .inicial{border:0;background:none!important;color:var(--lilas)!important;font-size:clamp(5rem,17vw,12rem);line-height:.8;aspect-ratio:auto}
+.pessoa h3{font-size:clamp(1.3rem,3vw,2.2rem);text-transform:uppercase}
+.pessoa:hover{background:var(--dourado);transform:translateY(-8px)}
+.pessoa:hover .inicial,.pessoa:hover h3{color:var(--tinta)!important}
+.adesivo{transition:transform .25s}.adesivo:hover{transform:scale(1.08) rotate(-4deg)}
+.botao{border-radius:99px}
+.diario{grid-template-columns:minmax(0,1fr)}
+.lateral{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:7rem}
+.widget h2{margin:0 0 .6rem;font-size:.85rem;color:var(--dourado)}
+.widget p,.widget ul{margin:0;padding:0;list-style:none}
+.bolinha{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:#3ccf4a;margin-right:.4rem}
+.selos{display:flex;flex-wrap:wrap;gap:6px}.selo{border:1px solid var(--dourado);border-radius:99px;padding:.2rem .7rem;font-size:.7rem;font-weight:800}
+.link-botao{font:inherit;color:var(--creme);background:none;border:0;cursor:pointer}
+.barra{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--dourado);transform-origin:left;transform:scaleX(0);z-index:40}
+@media(prefers-reduced-motion:reduce){.entrada{height:160svh}.letreiro span,.pessoa,.adesivo{animation:none;transition:none}}
+.principal{overflow-x:clip}

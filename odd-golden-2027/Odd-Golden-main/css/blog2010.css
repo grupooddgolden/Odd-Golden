@@ -1,0 +1,66 @@
+/* ==========================================================================
+   VISUAL "BLOG 2010"
+   Tudo do estilo retrô fica neste arquivo (mais js/lateral.js e a barra
+   lateral no index.html). Para voltar ao visual anterior, é só remover a linha
+   <link ... blog2010.css> do index.html. Veja o GUIA-ADMINISTRADORES.md.
+   ========================================================================== */
+
+/* ---------- Layout: conteúdo de um lado, barra lateral do outro ---------- */
+.principal > .layout-blog { position: relative; z-index: 1; }
+.layout-blog { display: grid; gap: 1.6rem; grid-template-columns: minmax(0, 1fr); }
+.layout-blog .secao > .miolo { max-width: none; padding-left: 0; padding-right: 0; }
+.layout-blog main { min-width: 0; }
+.lateral { display: grid; gap: 1rem; align-content: start; min-width: 0; padding-top: 3.2rem; }
+@media (min-width: 980px) {
+  .layout-blog { grid-template-columns: minmax(0, 1fr) 280px; gap: 2rem; align-items: start; }
+  .lateral { position: sticky; top: 3.8rem; max-height: calc(100vh - 4.6rem); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--linha) transparent; padding: 1rem .3rem .3rem 0; }
+}
+
+/* ---------- Widgets da barra lateral ---------- */
+.widget { background: linear-gradient(180deg, #34196b 0%, var(--roxo) 40%, #220f48 100%); border: 2px solid var(--linha); border-radius: 10px; box-shadow: 4px 4px 0 var(--tinta), inset 0 1px 0 rgba(255, 255, 255, .18); overflow: hidden; min-width: 0; }
+.widget h2 { margin: 0; padding: .45rem .8rem; background: linear-gradient(180deg, #ffd45a 0%, #f0b82a 50%, #d99a10 51%, #f0b82a 100%); color: var(--tinta); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 1px 0 rgba(255, 255, 255, .45); border-bottom: 2px solid var(--tinta); }
+.widget > p, .widget > ul, .widget > div { margin: 0; padding: .7rem .8rem; overflow-wrap: anywhere; }
+.widget > p + p { padding-top: 0; }
+.status { display: flex; align-items: center; gap: .5rem; }
+.bolinha { flex: 0 0 auto; width: .8rem; height: .8rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c9ffb0, #3ccf4a 60%, #1c8a2c); box-shadow: 0 0 6px rgba(80, 255, 100, .7); }
+.status-frase { font-style: italic; color: var(--lilas); }
+.widget-lista { display: grid; gap: .3rem; }
+.widget-lista li { font-weight: 700; font-size: .9rem; }
+.link-botao { font: inherit; font-weight: 700; color: var(--creme); background: none; border: 0; padding: .2rem 0; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--linha); text-underline-offset: 3px; min-height: 28px; }
+.link-botao:hover { color: var(--dourado); text-decoration-color: var(--dourado); }
+.etiquetas { display: flex; flex-wrap: wrap; gap: .4rem; }
+.etiqueta { font: inherit; font-size: .8rem; font-weight: 700; color: var(--tinta); background: linear-gradient(180deg, #fff6d6, var(--creme)); border: 1px solid var(--tinta); border-radius: 999px; padding: .2rem .65rem; cursor: pointer; min-height: 28px; }
+.etiqueta:hover { background: var(--dourado); }
+
+/* ---------- Selos de 88 x 31, como nas páginas antigas ---------- */
+.selos { display: flex; flex-wrap: wrap; gap: .5rem; }
+.selo { display: inline-flex; align-items: center; justify-content: center; width: 88px; height: 31px; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; text-align: center; line-height: 1.05; border: 1px solid var(--tinta); border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.selo.s1 { background: linear-gradient(#5b3bb8, #2a1257); color: var(--dourado); }
+.selo.s2 { background: linear-gradient(#ffd45a, #d99a10); color: var(--tinta); }
+.selo.s3 { background: linear-gradient(#1a0b36, #0d0620); color: var(--creme); }
+
+/* ---------- Posts do Diário ---------- */
+.diario-filtro { margin-bottom: 1rem; padding: .6rem .9rem; border-radius: 8px; background: rgba(240, 184, 42, .14); border: 2px dashed var(--dourado); font-weight: 700; }
+.post h3 { font-size: 1.5rem; }
+.post-meta { font-size: .85rem; color: var(--lilas); }
+.ler-mais summary { cursor: pointer; color: var(--dourado); font-weight: 800; padding: .3rem 0; }
+.ler-mais p { margin-top: .4rem; }
+.post-etiquetas { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .85rem; padding-top: .5rem; border-top: 1px dotted var(--linha); }
+
+/* ---------- Brilho "web 2.0" em botões, caixas, menu e fotos ---------- */
+.caixa { border-radius: 10px; background: linear-gradient(180deg, #34196b 0%, var(--roxo) 38%, #220f48 100%); box-shadow: 5px 5px 0 var(--tinta), inset 0 1px 0 rgba(255, 255, 255, .18); }
+.botao { border-radius: 8px; }
+.botao.cheio { background: linear-gradient(180deg, #ffd96b 0%, #f0b82a 50%, #dba012 51%, #f0b82a 100%); text-shadow: 0 1px 0 rgba(255, 255, 255, .45); box-shadow: 3px 3px 0 var(--tinta), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.botao.cheio:hover { background: linear-gradient(180deg, #fff1c2 0%, var(--creme) 50%, #f0dfa8 51%, var(--creme) 100%); }
+.botao.vazado { background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02)); }
+.menu { background: linear-gradient(180deg, #34196b 0%, #1a0b36 100%); }
+.menu a { border-radius: 8px 8px 0 0; }
+.menu a[aria-current="true"] { background: rgba(240, 184, 42, .14); }
+.titulo-secao { text-shadow: 2px 2px 0 var(--tinta); }
+.quadro.com-foto { border: 5px solid var(--creme); border-radius: 4px; box-shadow: 3px 3px 0 var(--tinta); }
+.quiz-opcao, .chat-denuncia select { border-radius: 8px; }
+.verbete, .cassete { border-radius: 6px; }
+
+/* Posts em uma coluna, como num blog */
+.diario { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.post { align-content: start; gap: .5rem; }
