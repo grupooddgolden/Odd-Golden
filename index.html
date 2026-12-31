@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Odd Golden</title>
 <meta name="claude:search" content="Site de um coletivo de seis amigos de São Paulo chamado Odd Golden, com o slogan Stay Odd. Abre numa tela de entrada roxa com a estrela dourada em 3D que gira ao arrastar. Depois vira um portal estilo coletivo criativo dos anos 2000 com início, integrantes, diário, galeria de fotos, música, artes e novidades. Tem efeitos sonoros opcionais e páginas de privacidade e termos. Roxo, dourado, creme e preto, em português do Brasil.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -10,7 +10,7 @@
 <link rel="icon" href="imagens/logo.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="css/estilo.css">
-<link rel="stylesheet" href="css/blog2010.css">
+<link rel="stylesheet" href="css/moderno.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="faisca" viewBox="0 0 24 24"><path d="M12 0C12 8 16 12 24 12C16 12 12 16 12 24C12 16 8 12 0 12C8 12 12 8 12 0Z"/></symbol></svg>
@@ -31,14 +31,15 @@
       <canvas id="canvasEntrada" tabindex="0" role="img" aria-label="Logo da Odd Golden em 3D. Arraste para girar ou use as setas do teclado."></canvas>
     </div>
     <div class="textos">
-      <h1 class="titulo-entrada">Odd Golden</h1>
+      <h1 class="titulo-entrada">Odd Golden®</h1>
+      <p class="lema">ODD GOLDEN NEVER DIES</p>
       <p class="slogan">Stay odd</p>
       <p class="frase">Um coletivo de amigos de São Paulo que curte criar, ouvir, fotografar e inventar.</p>
       <div class="acoes">
-        <button class="botao cheio" type="button" id="btnEntrar" data-som="entrar">Conheça a Odd Golden</button>
         <button class="botao vazado" type="button" id="btnSobre">Sobre o projeto</button>
       </div>
       <p class="dica" id="dica">Arraste a estrela para girar</p>
+      <p class="rolar">SCROLL TO ENTER</p>
     </div>
   </div>
 </div>
@@ -90,6 +91,8 @@
       </div>
     </div>
   </header>
+
+  <div class="letreiro" aria-hidden="true"><span>ODD GOLDEN NEVER DIES ✦ ODD GOLDEN NEVER DIES ✦ ODD GOLDEN NEVER DIES ✦ ODD GOLDEN NEVER DIES ✦ ODD GOLDEN NEVER DIES ✦ ODD GOLDEN NEVER DIES ✦ </span><span>ODD GOLDEN NEVER DIES ✦ ODD GOLDEN NEVER DIES ✦ ODD GOLDEN NEVER DIES ✦ ODD GOLDEN NEVER DIES ✦ ODD GOLDEN NEVER DIES ✦ ODD GOLDEN NEVER DIES ✦ </span></div>
 
   <nav class="menu" aria-label="Seções do site">
     <div class="miolo">
@@ -297,7 +300,7 @@
 
   <footer class="rodape">
     <div class="miolo rodape-grade">
-      <p><strong>Odd Golden</strong> © 2026 · coletivo de amigos de São Paulo · Stay odd</p>
+      <p><strong>Odd Golden</strong> © 2026 · coletivo de amigos de São Paulo · Stay odd · Never dies</p>
       <ul class="rodape-links">
         <li><a href="privacidade.html">Privacidade e Avisos</a></li>
         <li>Contato: <a href="mailto:grupooddgolden@gmail.com">grupooddgolden@gmail.com</a></li>
@@ -310,10 +313,12 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/som.js"></script>
+<script src="js/logo-dados.js"></script>
 <script src="js/site.js"></script>
 <script src="js/conteudo.js"></script>
 <script src="js/lateral.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/flappy.js"></script>
+<script src="js/moderno.js"></script>
 </body>
 </html>

@@ -79,7 +79,7 @@
 
     var giroY = reduz ? -0.4 : 0, giroX = 0, vel = 0, arrastando = false, ux = 0, uy = 0;
     var quer = false, ativo = false, raf = 0, ultimo = 0, tempo = 0;
-    var auto = opc.velocidade;
+    var auto = opc.velocidade, rolagem = 0;
 
     function tamanho() {
       var w = canvas.clientWidth, h = canvas.clientHeight;
@@ -89,7 +89,7 @@
       desenhar();
     }
     function desenhar() {
-      grupo.rotation.y = giroY; grupo.rotation.x = giroX;
+      grupo.rotation.y = giroY + rolagem; grupo.rotation.x = giroX;
       grupo.position.y = reduz ? 0 : Math.sin(tempo * 1.1) * 0.04;
       luz.position.x = reduz ? 2 : 2 + Math.sin(tempo * 0.7) * 2.4;
       renderer.render(cena, cam);
@@ -142,14 +142,14 @@
       if (mudou) { e.preventDefault(); if (opc.aoArrastar) opc.aoArrastar(); if (reduz) desenhar(); }
     });
     if (window.ResizeObserver) new ResizeObserver(tamanho).observe(canvas); else window.addEventListener('resize', tamanho);
-    return { ligar: ligar, desligar: desligar };
+    return { ligar: ligar, desligar: desligar, rolar: function (r) { rolagem = r; } };
   }
 
   function iniciar3D() {
     if (!window.THREE || !window.fetch) return;
-    fetch('js/logo-forma.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (dados) {
+    Promise.resolve(window.LOGO_FORMA).then(function (dados) {
       try {
-        logoEntrada = criarLogo($('canvasEntrada'), dados, { velocidade: 0.5, vertical: true, aoArrastar: function () { $('dica').classList.add('some'); } });
+        logoEntrada = criarLogo($('canvasEntrada'), dados, { velocidade: 1.1, vertical: true, aoArrastar: function () { $('dica').classList.add('some'); } });
         logoTopo = criarLogo($('canvasTopo'), dados, { velocidade: 0.35, vertical: false });
         document.documentElement.classList.add('tem3d');
         ativarLogoCerto();
@@ -168,8 +168,8 @@
 
   function mostrarEntrada() {
     elPrincipal.hidden = true; elEntrada.hidden = false;
-    elEntrada.classList.remove('saindo'); cortina.classList.remove('ativa');
-    window.scrollTo(0, 0); ativarLogoCerto();
+    elEntrada.classList.remove('saindo'); $('palcoEntrada').removeAttribute('style'); if (logoEntrada) logoEntrada.rolar(0); cortina.classList.remove('ativa');
+    window.scrollTo({ top: 0, behavior: 'instant' }); ativarLogoCerto();
   }
   function mostrarPrincipal() {
     elEntrada.hidden = true; elPrincipal.hidden = false; ativarLogoCerto();
@@ -179,7 +179,7 @@
     if (SECOES.indexOf(h) > -1) {
       var estava = !elPrincipal.hidden;
       mostrarPrincipal();
-      if (entrando) { entrando = false; window.scrollTo(0, 0); return; }
+      if (entrando) { entrando = false; window.scrollTo({ top: 0, behavior: 'instant' }); return; }
       if (!estava) {
         var alvo = $(h);
         if (alvo) setTimeout(function () { alvo.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 30);
@@ -192,7 +192,7 @@
     entrando = true;
     var igual = location.hash === '#inicio';
     mostrarPrincipal();
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
     if (igual) entrando = false; else location.hash = 'inicio';
     cortina.classList.remove('ativa');
     trocando = false;
@@ -206,7 +206,23 @@
     setTimeout(concluirEntrada, 1150);
   }
 
-  $('btnEntrar').addEventListener('click', entrar);
+  // Entrada pela rolagem (rodinha no computador, dedo para cima no celular)
+  var armado = true;
+  window.addEventListener('scroll', function () {
+    if (elEntrada.hidden || trocando) return;
+    var p = Math.min(1, window.scrollY / Math.max(1, elEntrada.offsetHeight - window.innerHeight));
+    if (p < 0.1) armado = true;
+    var palco = $('palcoEntrada');
+    if (!reduz) {
+      palco.style.transform = 'scale(' + (1 + p * p * 2.4) + ')';
+      palco.style.opacity = 1 - Math.max(0, (p - 0.72) / 0.28);
+      if (logoEntrada) logoEntrada.rolar(p * Math.PI * 2);
+    }
+    if (p > 0.97 && armado) {
+      armado = false; trocando = true; cortina.classList.add('ativa'); if (window.OddSom) OddSom.tocar('entrar');
+      setTimeout(concluirEntrada, reduz ? 0 : 450);
+    }
+  }, { passive: true });
   var dlg = $('dlgSobre');
   $('btnSobre').addEventListener('click', function () {
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
